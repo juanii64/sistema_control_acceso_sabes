@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Reportes | SABES{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Reporte diario de accesos</h3>
+
+  <a href="/reportes/csv?fecha={{ fecha.strftime('%Y-%m-%d') }}"
+     class="btn btn-success">
+    Exportar CSV
+  </a>
+</div>
+
+<form method="get" class="row g-2 align-items-end mb-3">
+  <div class="col-auto">
+    <label class="form-label mb-0">Fecha</label>
+    <input type="date"
+           name="fecha"
+           class="form-control"
+           value="{{ fecha.strftime('%Y-%m-%d') }}"
+           required>
+  </div>
+
+  <div class="col-auto">
+    <button class="btn btn-primary">
+      Filtrar
+    </button>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-striped table-hover mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Fecha/Hora</th>
+          <th>Matrícula</th>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Caseta</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in registros %}
+        <tr>
+          <td>{{ r.fecha_hora.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+          <td>{{ r.alumno.matricula }}</td>
+          <td>{{ r.alumno.nombre }}</td>
+          <td>
+            {% if r.tipo == 'entrada' %}
+              <span class="badge text-bg-success">entrada</span>
+            {% else %}
+              <span class="badge text-bg-secondary">salida</span>
+            {% endif %}
+          </td>
+          <td>{{ r.caseta }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center py-4 text-muted">
+            No hay registros para la fecha seleccionada
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Alumnos | SABES{% endblock %}
+
+{% block content %}
+
+
+
+<h3 class="mb-3">Gestión de Alumnos</h3>
+
+
+<div class="mb-3">
+  <a href="{{ url_for('alumnos.nuevo') }}" class="btn btn-success me-2">
+    + Nuevo alumno
+  </a>
+
+  <a href="{{ url_for('alumnos.importar') }}" class="btn btn-outline-primary">
+    Importar CSV
+  </a>
+</div>
+
+
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Matrícula</th>
+      <th>Nombre</th>
+      <th>Carrera</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in alumnos %}
+    <tr>
+      <td>{{ a.matricula }}</td>
+      <td>{{ a.nombre }}</td>
+      <td>{{ a.carrera }}</td>
+      <td>{{ a.estado }}</td>
+      <td>
+        <a href="/alumnos/editar/{{ a.id }}" class="btn btn-sm btn-primary">
+          Editar
+        </a>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="5" class="text-center">No hay alumnos registrados</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

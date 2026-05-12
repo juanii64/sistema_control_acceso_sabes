@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Caseta | SABES{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+  <div class="card-body">
+
+    <h3 class="text-center mb-3">
+      Caseta de Acceso<br>
+      <small class="text-muted">SABES Comonfort</small>
+    </h3>
+
+    {% if mensaje %}
+      <div class="alert alert-{{ tipo_mensaje }} text-center">
+        {{ mensaje }}
+      </div>
+    {% endif %}
+
+    {% if ultimo_mov %}
+      <div class="text-center mb-2">
+        <span class="badge {% if ultimo_mov.tipo == 'entrada' %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+          Último: {{ ultimo_mov.tipo | upper }} · {{ ultimo_mov.hora.strftime('%H:%M:%S') }}
+        </span>
+      </div>
+    {% endif %}
+
+    <form method="post" id="formCaseta">
+      <div class="mb-3">
+        <label class="form-label">Matrícula</label>
+        <input
+          type="text"
+          name="matricula"
+          id="matricula"
+          class="form-control form-control-lg"
+          autofocus
+          placeholder="Escanee o escriba la matrícula"
+          onkeydown="if(event.key==='Enter'){ this.form.submit(); }"
+        >
+      </div>
+
+      <button class="btn btn-primary w-100">
+        Registrar acceso
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% if sonido %}
+<audio id="audioEntrada" src="{{ url_for('static', filename='audio/entrada.mp3') }}"></audio>
+<audio id="audioSalida"  src="{{ url_for('static', filename='audio/salida.mp3') }}"></audio>
+<audio id="audioError"   src="{{ url_for('static', filename='audio/error.mp3') }}"></audio>
+
+<script>
+  (function(){
+    const tipo = "{{ sonido }}";
+    if(tipo === "entrada"){
+      document.getElementById("audioEntrada").play();
+    } else if(tipo === "salida"){
+      document.getElementById("audioSalida").play();
+    } else if(tipo === "error"){
+      document.getElementById("audioError").play();
+    }
+    // vuelve el foco tras cada operación
+    setTimeout(()=>document.getElementById("matricula").focus(), 200);
+  })();
+</script>
+{% endif %}
+
+{% endblock %}
